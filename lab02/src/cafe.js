@@ -37,7 +37,7 @@ export function availableIn(menu, category) {
   // TODO
   const want = menu.filter((i) => i.available).filter((i) => i.category === category).map((i) => i.name);
   return want;
-  
+
 
 }
 
@@ -50,7 +50,7 @@ export function menuLine(item) {
   // TODO
   const { name, price, available } = item;
   return `${name} — ${price} THB${available ? "" : " (sold out)"}`;
-  
+
 }
 
 // Task 6 — spread
@@ -59,8 +59,8 @@ export function menuLine(item) {
 // withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
 export function withDiscount(item, percent) {
   // TODO
-  return{
-    ...item, 
+  return {
+    ...item,
     price: Math.round(item.price * (100 - percent) / 100)
   }
 }
@@ -71,12 +71,12 @@ export function withDiscount(item, percent) {
 // orderTotal(orders[0], menu) → 160   (2 × 45 + 1 × 70)
 export function orderTotal(order, menu) {
   // TODO
-    return order.items.reduce((total, line) => {
+  return order.items.reduce((total, line) => {
     const item = menu.find((menuItem) => menuItem.id === line.menuId);
     return total + (item?.price ?? 0) * line.qty;
   }, 0);
 
-    
+
 }
 
 // Task 8 — map + reduce   (this is quiz Q10 again!)
@@ -84,7 +84,7 @@ export function orderTotal(order, menu) {
 // Return 0 when there are no orders.
 export function averageOrder(orders, menu) {
   // TODO
-    if (orders.length === 0) return 0;
+  if (orders.length === 0) return 0;
 
   const totals = orders.map((order) => orderTotal(order, menu));
   const sum = totals.reduce((acc, amount) => acc + amount, 0);
@@ -96,10 +96,28 @@ export function averageOrder(orders, menu) {
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
   // TODO
+  const totals = orders
+    .flatMap((order) => order.items)
+    .reduce((acc, { menuId, qty }) => {
+      acc[menuId] = (acc[menuId] || 0) + qty;
+      return acc;
+    }, {});
+
+  // หา menuId ที่ขายได้มากที่สุด
+  const bestId = Object.keys(totals).reduce((best, id) =>
+    totals[id] > totals[best] ? id : best
+  );
+
+  // แปลง id เป็นชื่อเมนู
+  return menu.find((m) => m.id === bestId)?.name ?? null;
 }
 
 // Task 10 — group item names by category:
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
   // TODO
+  return menu.reduce((acc, item) => {
+    (acc[item.category] ||= []).push(item.name);
+    return acc;
+  }, {});
 }
