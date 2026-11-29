@@ -121,3 +121,10 @@ export function namesByCategory(menu) {
     return acc;
   }, {});
 }
+
+export function itemsWithTag(menu, tag) {
+  return menu
+    .filter((item) => item.tags.includes(tag)) // เก็บเฉพาะเมนูที่ tags มี tag นี้
+    .map((item) => item.name);                 // เอาเฉพาะชื่อ
+}
+

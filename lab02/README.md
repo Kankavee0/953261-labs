@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Kankavee Assawakowitwong |
+| **Nickname** | V |
+| **Student ID** | 692115005 |
 | **Section** | 701 |
 
 ## How to run
@@ -18,12 +18,12 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+find a spicy one
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: when would you use map, filter, find and reduce?_
+learn how to import function form one file to anoter file
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+_Did you use an AI tool in this lab? If yes, which one and for what. If no, write i use ai for explain what this code use for and meaning of it
