@@ -34,4 +34,4 @@ it gonna catch err that you write and show Weather is not available right now.
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
-Yes use it for explian what is await and use for what and some structure
+Yes use it for explian what is await and use for what and some structure.
