@@ -1,0 +1,12 @@
+{
+  "name": "week04-demo",
+  "version": "1.0.0",
+  "description": "953261 Week 4 — lecture demos: Node.js, npm, Express 5",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

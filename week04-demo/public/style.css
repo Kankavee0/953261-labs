@@ -1,0 +1,4 @@
+body { margin: 0; font: 1.4rem/1.6 system-ui, "Segoe UI", "Noto Sans Thai", sans-serif; color: #1d2b24; background: #fafbf8; }
+main { max-width: 820px; margin: 3rem auto; padding: 0 1.5rem; }
+h1 { color: #173a2e; font-size: 3rem; }
+a { color: #2e8b57; }
